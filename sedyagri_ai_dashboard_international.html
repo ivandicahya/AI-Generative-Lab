@@ -1,0 +1,495 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a1f1a;--bg2:#0e2820;--bg3:#122e24;--bg4:#163528;
+  --card:#112620;--card2:#0d2219;
+  --border:#1e4535;--border2:#25573f;
+  --teal:#1D9E75;--teal2:#5DCAA5;--teal3:#9FE1CB;--teal4:#E1F5EE;
+  --amber:#EF9F27;--amber2:#FAC775;--amber3:#FAEEDA;
+  --blue:#378ADD;--blue2:#85B7EB;
+  --red:#E24B4A;--red2:#F09595;
+  --text:#e8f5ef;--text2:#9FE1CB;--text3:#5DCAA5;--text4:#2e7a58;
+  --success:#1D9E75;--warn:#BA7517;--danger:#A32D2D;
+}
+body{background:var(--bg);font-family:var(--font-sans),system-ui,sans-serif;color:var(--text);font-size:13px;line-height:1.5}
+
+.dash{display:flex;flex-direction:column;gap:0;min-height:100vh}
+
+.topbar{
+  background:var(--bg2);border-bottom:0.5px solid var(--border);
+  padding:10px 16px;display:flex;align-items:center;justify-content:space-between;
+}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-icon{width:34px;height:34px;border-radius:8px;background:var(--teal);display:flex;align-items:center;justify-content:center}
+.logo-text{font-size:17px;font-weight:500;color:var(--text);letter-spacing:-.2px}
+.logo-text span{color:var(--teal2)}
+.logo-sub{font-size:10px;color:var(--text3);margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.tb-icon{width:30px;height:30px;border-radius:6px;background:var(--card);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);font-size:14px}
+.tb-icon:hover{background:var(--border);color:var(--teal2)}
+.tb-badge{width:8px;height:8px;border-radius:50%;background:var(--red);position:absolute;top:2px;right:2px}
+.tb-avatar{width:30px;height:30px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#fff}
+.tb-conn{font-size:10px;color:var(--teal3);background:rgba(29,158,117,.15);border:0.5px solid rgba(29,158,117,.3);padding:3px 9px;border-radius:20px;display:flex;align-items:center;gap:4px}
+
+.main-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:10px;padding:10px 12px;flex:1}
+.col{display:flex;flex-direction:column;gap:10px}
+
+.card{background:var(--card);border:0.5px solid var(--border);border-radius:10px;padding:13px;overflow:hidden}
+.card-hdr{font-size:10px;font-weight:500;letter-spacing:.06em;color:var(--teal3);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.card-hdr i{font-size:13px;color:var(--teal2)}
+
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:500;padding:2px 7px;border-radius:20px;letter-spacing:.04em}
+.b-success{background:rgba(29,158,117,.2);color:var(--teal2);border:0.5px solid rgba(29,158,117,.35)}
+.b-info{background:rgba(55,138,221,.2);color:var(--blue2);border:0.5px solid rgba(55,138,221,.35)}
+.b-warn{background:rgba(186,117,23,.2);color:var(--amber2);border:0.5px solid rgba(186,117,23,.35)}
+.b-danger{background:rgba(162,45,45,.2);color:var(--red2);border:0.5px solid rgba(162,45,45,.35)}
+
+.meta-row{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:11px;margin-bottom:10px}
+.meta-label{color:var(--text3);font-size:10px}
+.meta-val{color:var(--text);font-weight:500}
+
+.stat3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:8px}
+.stat-card{background:var(--card2);border:0.5px solid var(--border);border-radius:8px;padding:10px 8px;text-align:center}
+.stat-label{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.stat-val{font-size:18px;font-weight:500;color:var(--teal2);line-height:1.1}
+.stat-unit{font-size:9px;color:var(--text3)}
+
+.btn-row{display:flex;gap:6px;margin-top:10px}
+.btn{flex:1;padding:7px 10px;border-radius:7px;font-size:11px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;border:0.5px solid;transition:opacity .15s}
+.btn:hover{opacity:.85}
+.btn-outline{background:transparent;border-color:var(--border2);color:var(--text2)}
+.btn-teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn-amber{background:#854F0B;border-color:var(--warn);color:var(--amber2)}
+
+.mol-panel{background:#040f0c;border:0.5px solid var(--border);border-radius:8px;height:160px;position:relative;overflow:hidden;margin-bottom:10px;display:flex;align-items:center;justify-content:center}
+.mol-info{position:absolute;bottom:8px;left:10px;font-size:9px;color:var(--teal3);font-family:var(--font-mono),monospace}
+.mol-stab{position:absolute;top:8px;right:10px}
+
+.tab-bar{display:flex;gap:4px;margin-bottom:10px}
+.tab{font-size:10px;padding:4px 11px;border-radius:20px;cursor:pointer;border:0.5px solid var(--border2);color:var(--text3);background:transparent;font-weight:500;letter-spacing:.03em;transition:all .15s}
+.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+
+.tab-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tg-cell{background:var(--card2);border:0.5px solid var(--border);border-radius:7px;padding:8px 10px}
+.tg-label{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.05em}
+.tg-val{font-size:14px;font-weight:500;color:var(--teal2);margin:2px 0}
+.tg-sub{font-size:9px;color:var(--text4)}
+
+.lit-box{background:rgba(29,158,117,.08);border:0.5px solid rgba(29,158,117,.25);border-radius:8px;padding:10px 12px;margin-top:8px}
+.lit-label{font-size:9px;font-weight:500;color:var(--teal3);letter-spacing:.05em;margin-bottom:4px}
+.lit-text{font-size:10px;color:var(--text2);line-height:1.6}
+.lit-pct{font-size:16px;font-weight:500;color:var(--teal2)}
+
+.reg-item{display:flex;align-items:flex-start;gap:10px;padding:10px 11px;border-radius:8px;margin-bottom:7px;border:0.5px solid}
+.reg-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px}
+.reg-success{background:rgba(29,158,117,.12);border-color:rgba(29,158,117,.3)}
+.reg-warn{background:rgba(186,117,23,.12);border-color:rgba(186,117,23,.3)}
+.reg-title{font-size:12px;font-weight:500;color:var(--text);line-height:1.3}
+.reg-status-g{font-size:10px;color:var(--teal2);font-weight:500;margin:2px 0}
+.reg-status-w{font-size:10px;color:var(--amber2);font-weight:500;margin:2px 0}
+.reg-note{font-size:10px;color:var(--text3);line-height:1.5}
+.flag-emoji{font-size:14px;line-height:1}
+
+.score-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.score-item{background:var(--card2);border:0.5px solid var(--border);border-radius:7px;padding:8px 10px}
+.score-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.score-name{font-size:10px;color:var(--text2);font-weight:500}
+.score-num{font-size:11px;font-weight:500}
+.score-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.08)}
+.score-fill{height:100%;border-radius:2px;transition:width .8s}
+
+.efactor-big{font-size:40px;font-weight:500;color:var(--teal2);text-align:center;line-height:1}
+.efactor-label{font-size:10px;color:var(--teal3);text-align:center;margin-top:2px;margin-bottom:8px}
+
+.waste-item{margin-bottom:7px}
+.waste-top{display:flex;justify-content:space-between;font-size:10px;margin-bottom:3px}
+.waste-name{color:var(--text2)}
+.waste-pct{font-weight:500}
+.waste-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.08)}
+.waste-fill{height:100%;border-radius:3px}
+
+.eco-grid{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:start}
+
+.formula-bar{display:grid;grid-template-columns:35fr 5fr 60fr;border:0.5px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.formula-slice{padding:12px 8px;text-align:center}
+.formula-pct{font-size:24px;font-weight:500;line-height:1.1}
+.formula-name{font-size:10px;font-weight:500;margin:3px 0 1px;color:var(--text)}
+.formula-desc{font-size:9px;color:var(--text3)}
+.f-div{width:0.5px;background:var(--border)}
+.f-lerak{background:rgba(29,158,117,.12)}
+.f-glyc{background:rgba(186,117,23,.12)}
+.f-water{background:rgba(55,138,221,.1)}
+
+.donut-row{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:center}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text2);margin-bottom:5px}
+.legend-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+
+.cta-row{display:flex;gap:7px;margin-top:10px;padding-top:10px;border-top:0.5px solid var(--border)}
+
+@keyframes molrot{from{transform-origin:50% 50%;transform:rotate(0deg)}to{transform-origin:50% 50%;transform:rotate(360deg)}}
+@keyframes molrot2{from{transform-origin:50% 50%;transform:rotate(360deg)}to{transform-origin:50% 50%;transform:rotate(0deg)}}
+@keyframes pulse{0%,100%{opacity:.7}50%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  .mol-ring1{animation:molrot 20s linear infinite}
+  .mol-ring2{animation:molrot2 14s linear infinite}
+  .mol-core{animation:pulse 3s ease-in-out infinite}
+}
+</style>
+
+<h2 class="sr-only">Sedyagri AI Dashboard — Analisis sampel ekstrak lerak #NCA-2026-089 untuk Sukma Kosmetik</h2>
+
+<div class="dash">
+
+  <div class="topbar">
+    <div class="logo-wrap">
+      <div class="logo-icon"><i class="ti ti-dna" style="font-size:18px;color:#fff" aria-hidden="true"></i></div>
+      <div>
+        <div class="logo-text"><span>Sedy</span>agri AI</div>
+        <div class="logo-sub">Lab-as-a-Service · Natural Ingredients Intelligence Platform</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="tb-conn"><i class="ti ti-circle-check" style="font-size:11px" aria-hidden="true"></i>Lab UGM Connected</div>
+      <div class="tb-icon" title="Notifications" style="position:relative"><i class="ti ti-bell" aria-label="Notifications"></i><span class="tb-badge"></span></div>
+      <div class="tb-icon" title="Share"><i class="ti ti-share" aria-label="Share"></i></div>
+      <div class="tb-icon" title="Logout"><i class="ti ti-logout" aria-label="Logout"></i></div>
+      <div class="tb-avatar">SK</div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+
+    <!-- COL 1: PROJECT OVERVIEW -->
+    <div class="col">
+      <div class="card">
+        <div class="card-hdr"><i class="ti ti-clipboard-list" aria-hidden="true"></i>Project overview</div>
+        <div style="margin-bottom:8px">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
+            <span class="badge b-success"><i class="ti ti-check" style="font-size:9px" aria-hidden="true"></i>SUCCESS</span>
+            <span class="badge b-info">INFO</span>
+          </div>
+          <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:2px">Analysis report</div>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Sample ID</span><span class="meta-val" style="font-family:var(--font-mono),monospace;font-size:11px">NCA-2026-089</span>
+          <span class="meta-label">Product</span><span class="meta-val">Lerak Fruit Extract / <em style="font-style:italic;color:var(--text3)">Sapindus rarak</em></span>
+          <span class="meta-label">Submitter</span><span class="meta-val">Sukma Cosmetics (SME)</span>
+          <span class="meta-label">Date</span><span class="meta-val">12 June 2026</span>
+          <span class="meta-label">Lab status</span><span class="meta-val" style="color:var(--teal2)">Extraction complete (100%)</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-outline" onclick="sendPrompt('Saya ingin re-upload data sampel baru ke platform Sedyagri AI')"><i class="ti ti-upload" style="font-size:12px" aria-hidden="true"></i>Re-upload data</button>
+          <button class="btn btn-teal" onclick="sendPrompt('Generate laporan PDF lengkap Sedyagri AI untuk sampel NCA-2026-089')"><i class="ti ti-file-text" style="font-size:12px" aria-hidden="true"></i>Generate PDF ↗</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr"><i class="ti ti-test-pipe" aria-hidden="true"></i>Lab input parameters</div>
+        <div class="stat3">
+          <div class="stat-card">
+            <div class="stat-label">Extraction</div>
+            <div style="font-size:12px;font-weight:500;color:var(--teal2);margin:4px 0">Maceration</div>
+            <div class="stat-unit">70% Ethanol</div>
+            <span class="badge b-success" style="margin-top:5px;font-size:8px">Success</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total saponin</div>
+            <div class="stat-val">42.5</div>
+            <div class="stat-unit">mg/g</div>
+            <span class="badge b-info" style="margin-top:5px;font-size:8px">High</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Acidity (pH)</div>
+            <div class="stat-val">5.4</div>
+            <div class="stat-unit">safe range</div>
+            <span class="badge b-info" style="margin-top:5px;font-size:8px">Skin safe</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr"><i class="ti ti-tool" aria-hidden="true"></i>Formulation</div>
+        <div style="font-size:10px;color:var(--text3);margin-bottom:9px">Ready-to-use AI-optimised recipe for stable natural soap / textile cleaner</div>
+        <div class="formula-bar">
+          <div class="formula-slice f-lerak">
+            <div class="formula-pct" style="color:#5DCAA5">35%</div>
+            <div class="formula-name">Lerak extract</div>
+            <div class="formula-desc">Primary surfactant</div>
+          </div>
+          <div class="f-div"></div>
+          <div class="formula-slice f-glyc">
+            <div class="formula-pct" style="color:#FAC775">5%</div>
+            <div class="formula-name">Plant glycerin</div>
+            <div class="formula-desc">Stabiliser</div>
+          </div>
+          <div class="f-div"></div>
+          <div class="formula-slice f-water">
+            <div class="formula-pct" style="color:#85B7EB">60%</div>
+            <div class="formula-name">Demineralised water</div>
+            <div class="formula-desc">Neutral solvent</div>
+          </div>
+        </div>
+        <div class="donut-row">
+          <div style="position:relative;height:90px"><canvas id="donutChart" role="img" aria-label="Doughnut chart: 35% Lerak extract, 5% glycerin, 60% water">Formula composition: 35% Lerak, 5% glycerin, 60% water.</canvas></div>
+          <div>
+            <div class="legend-item"><span class="legend-dot" style="background:#1D9E75"></span>Lerak extract 35%</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#EF9F27"></span>Plant glycerin 5%</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#378ADD"></span>Demineralised water 60%</div>
+          </div>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-outline" onclick="sendPrompt('Saya ingin request physical sample untuk formula lerak 35/5/60. Apa langkah selanjutnya?')"><i class="ti ti-flask" style="font-size:12px" aria-hidden="true"></i>Request sample ↗</button>
+          <button class="btn btn-amber" onclick="sendPrompt('Saya ingin order bahan pembantu gliserin nabati dan aquadest untuk produksi sabun lerak')"><i class="ti ti-shopping-cart" style="font-size:12px" aria-hidden="true"></i>Order additives ↗</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COL 2: MOLECULAR SIMULATION -->
+    <div class="col">
+      <div class="card">
+        <div class="card-hdr"><i class="ti ti-atom" aria-hidden="true"></i>3D molecular simulation (AI engine)</div>
+
+        <div class="mol-panel">
+          <svg width="260" height="150" viewBox="0 0 260 150" role="img" aria-label="Animated molecular structure of saponin triterpenoid">
+            <title>Molecular simulation — Saponin Triterpenoid C30H48O4</title>
+            <defs>
+              <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#1D9E75" stop-opacity=".35"/>
+                <stop offset="100%" stop-color="#1D9E75" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="130" cy="75" r="55" fill="url(#glow1)"/>
+            <g class="mol-ring1">
+              <ellipse cx="130" cy="75" rx="70" ry="28" fill="none" stroke="#1D9E75" stroke-width="0.5" opacity=".4"/>
+              <circle cx="60" cy="75" r="7" fill="#1D9E75" opacity=".8"/>
+              <circle cx="200" cy="75" r="7" fill="#1D9E75" opacity=".8"/>
+              <circle cx="130" cy="47" r="5" fill="#5DCAA5" opacity=".7"/>
+              <circle cx="130" cy="103" r="5" fill="#5DCAA5" opacity=".7"/>
+            </g>
+            <g class="mol-ring2">
+              <ellipse cx="130" cy="75" rx="50" ry="50" fill="none" stroke="#EF9F27" stroke-width="0.5" opacity=".3" transform="rotate(30,130,75)"/>
+              <circle cx="95" cy="37" r="6" fill="#EF9F27" opacity=".75"/>
+              <circle cx="165" cy="113" r="6" fill="#EF9F27" opacity=".75"/>
+              <circle cx="80" cy="110" r="5" fill="#378ADD" opacity=".7"/>
+              <circle cx="180" cy="40" r="5" fill="#378ADD" opacity=".7"/>
+            </g>
+            <g opacity=".5">
+              <line x1="130" y1="75" x2="95" y2="45" stroke="#5DCAA5" stroke-width="1.2"/>
+              <line x1="130" y1="75" x2="165" y2="45" stroke="#5DCAA5" stroke-width="1.2"/>
+              <line x1="130" y1="75" x2="95" y2="105" stroke="#378ADD" stroke-width="1.2"/>
+              <line x1="130" y1="75" x2="165" y2="105" stroke="#378ADD" stroke-width="1.2"/>
+              <line x1="130" y1="75" x2="70" y2="60" stroke="#EF9F27" stroke-width="1"/>
+              <line x1="130" y1="75" x2="190" y2="60" stroke="#EF9F27" stroke-width="1"/>
+              <line x1="130" y1="75" x2="70" y2="90" stroke="#EF9F27" stroke-width="1"/>
+              <line x1="130" y1="75" x2="190" y2="90" stroke="#EF9F27" stroke-width="1"/>
+            </g>
+            <g>
+              <circle cx="95" cy="45" r="8" fill="#5DCAA5" opacity=".9"/>
+              <circle cx="165" cy="45" r="8" fill="#5DCAA5" opacity=".9"/>
+              <circle cx="95" cy="105" r="8" fill="#378ADD" opacity=".9"/>
+              <circle cx="165" cy="105" r="8" fill="#378ADD" opacity=".9"/>
+              <circle cx="70" cy="60" r="6" fill="#EF9F27" opacity=".85"/>
+              <circle cx="190" cy="60" r="6" fill="#EF9F27" opacity=".85"/>
+              <circle cx="70" cy="90" r="6" fill="#EF9F27" opacity=".85"/>
+              <circle cx="190" cy="90" r="6" fill="#EF9F27" opacity=".85"/>
+            </g>
+            <circle class="mol-core" cx="130" cy="75" r="14" fill="#0F6E56"/>
+            <circle cx="130" cy="75" r="9" fill="#1D9E75"/>
+            <text x="130" y="79" text-anchor="middle" font-size="8" fill="#9FE1CB" font-weight="500" font-family="monospace">C</text>
+          </svg>
+          <div class="mol-info">C<sub>30</sub>H<sub>48</sub>O<sub>4</sub> · MW 488.7 g/mol · RDKit Engine v2026</div>
+          <div class="mol-stab"><span class="badge b-success" style="font-size:9px"><i class="ti ti-check" style="font-size:9px" aria-hidden="true"></i>Stability: 94.2%</span></div>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab on" id="t-bond" onclick="swTab('bond')">Bonding</button>
+          <button class="tab" id="t-phys" onclick="swTab('phys')">Physical properties</button>
+          <button class="tab" id="t-func" onclick="swTab('func')">Functional groups</button>
+        </div>
+        <div id="p-bond" class="tab-grid">
+          <div class="tg-cell"><div class="tg-label">Stability</div><div class="tg-val">94.2%</div><div class="tg-sub">Stable below 80°C</div></div>
+          <div class="tg-cell"><div class="tg-label">AI literature match</div><div class="tg-val" style="color:var(--amber2)">89%</div><div class="tg-sub">Similarity score</div></div>
+          <div class="tg-cell"><div class="tg-label">Bond type</div><div class="tg-val" style="font-size:12px">Glycosidic</div><div class="tg-sub">O-linked, non-ionic</div></div>
+          <div class="tg-cell"><div class="tg-label">Charge</div><div class="tg-val" style="font-size:12px">Neutral</div><div class="tg-sub">pH 5–8 stable</div></div>
+        </div>
+        <div id="p-phys" class="tab-grid" style="display:none">
+          <div class="tg-cell"><div class="tg-label">Saponin content</div><div class="tg-val">42.5</div><div class="tg-sub">mg/g</div></div>
+          <div class="tg-cell"><div class="tg-label">Acidity (pH)</div><div class="tg-val">5.4</div><div class="tg-sub">Skin safe range</div></div>
+          <div class="tg-cell"><div class="tg-label">Surface tension</div><div class="tg-val">28</div><div class="tg-sub">mN/m</div></div>
+          <div class="tg-cell"><div class="tg-label">Log P</div><div class="tg-val">1.4</div><div class="tg-sub">Moderate skin penetration</div></div>
+        </div>
+        <div id="p-func" class="tab-grid" style="display:none">
+          <div class="tg-cell"><div class="tg-label">Hydroxyl (–OH)</div><div class="tg-val">6</div><div class="tg-sub">Solubility enhancer</div></div>
+          <div class="tg-cell"><div class="tg-label">Triterpenoid rings</div><div class="tg-val">5</div><div class="tg-sub">Structural core</div></div>
+          <div class="tg-cell"><div class="tg-label">Sugar units</div><div class="tg-val">2–3</div><div class="tg-sub">Rhamnose, glucose</div></div>
+          <div class="tg-cell"><div class="tg-label">Carboxyl (–COOH)</div><div class="tg-val">1</div><div class="tg-sub">Natural pH buffer</div></div>
+        </div>
+
+        <div class="lit-box" style="margin-top:10px">
+          <div class="lit-label"><i class="ti ti-book-2" style="font-size:10px;vertical-align:-1px" aria-hidden="true"></i> AI LITERATURE MATCH · NLP Cross-Reference</div>
+          <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:4px">
+            <span class="lit-pct">89% similarity</span>
+            <span style="font-size:10px;color:var(--text3)">Lee et al. (2025) · <em>J. Surfactants & Detergents</em></span>
+          </div>
+          <div class="lit-text">Korean green cosmetics standard research — amphiphilic microstructure confirms suitability as a natural surfactant for the K-Beauty Green Standard 2025 supply chain.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COL 3: COMPLIANCE + ECO -->
+    <div class="col">
+
+      <div class="card">
+        <div class="card-hdr"><i class="ti ti-scale" aria-hidden="true"></i>Regulatory compliance tracker</div>
+
+        <div class="reg-item reg-success">
+          <div class="reg-icon" style="background:rgba(29,158,117,.3)"><span class="flag-emoji">🇰🇷</span></div>
+          <div>
+            <div class="reg-title">K-REACH · South Korea</div>
+            <div class="reg-status-g"><i class="ti ti-circle-check" style="font-size:10px;vertical-align:-1px" aria-hidden="true"></i> Passed</div>
+            <div class="reg-note">Pure organic origin — not listed in restricted substances K-REACH 2026. Unlimited export volume permitted.</div>
+          </div>
+          <i class="ti ti-chevron-right" style="font-size:12px;color:var(--text4);margin-left:auto;flex-shrink:0" aria-hidden="true"></i>
+        </div>
+
+        <div class="reg-item reg-success">
+          <div class="reg-icon" style="background:rgba(29,158,117,.3)"><i class="ti ti-check" style="font-size:11px;color:var(--teal2)" aria-hidden="true"></i></div>
+          <div>
+            <div class="reg-title">ZDHC Level 3 · Global textile</div>
+            <div class="reg-status-g"><i class="ti ti-circle-check" style="font-size:10px;vertical-align:-1px" aria-hidden="true"></i> Compliant</div>
+            <div class="reg-note">100% PFAS-free, zero heavy metals. Zero chemical discharge certified.</div>
+          </div>
+          <i class="ti ti-chevron-right" style="font-size:12px;color:var(--text4);margin-left:auto;flex-shrink:0" aria-hidden="true"></i>
+        </div>
+
+        <div class="reg-item reg-warn">
+          <div class="reg-icon" style="background:rgba(186,117,23,.3)"><i class="ti ti-alert-triangle" style="font-size:11px;color:var(--amber2)" aria-hidden="true"></i></div>
+          <div>
+            <div class="reg-title">EU REACH · Europe</div>
+            <div class="reg-status-w">Volume warning</div>
+            <div class="reg-note">Exports exceeding 1 ton/year require full botanical data registration with the EEA.</div>
+          </div>
+          <i class="ti ti-chevron-right" style="font-size:12px;color:var(--text4);margin-left:auto;flex-shrink:0" aria-hidden="true"></i>
+        </div>
+
+        <div class="card-hdr" style="margin-top:4px;margin-bottom:8px"><i class="ti ti-chart-bar" aria-hidden="true"></i>Market feasibility scores</div>
+        <div class="score-row">
+          <div class="score-item">
+            <div class="score-top"><span class="score-name">South Korea</span><span class="score-num" style="color:var(--teal2)">98/100</span></div>
+            <div class="score-bar"><div class="score-fill" style="width:98%;background:#1D9E75"></div></div>
+          </div>
+          <div class="score-item">
+            <div class="score-top"><span class="score-name">South-East Asia</span><span class="score-num" style="color:var(--teal2)">95/100</span></div>
+            <div class="score-bar"><div class="score-fill" style="width:95%;background:#1D9E75"></div></div>
+          </div>
+          <div class="score-item">
+            <div class="score-top"><span class="score-name">European Union</span><span class="score-num" style="color:var(--amber2)">74/100</span></div>
+            <div class="score-bar"><div class="score-fill" style="width:74%;background:#EF9F27"></div></div>
+          </div>
+          <div class="score-item">
+            <div class="score-top"><span class="score-name">United States (EPA)</span><span class="score-num" style="color:var(--blue2)">81/100</span></div>
+            <div class="score-bar"><div class="score-fill" style="width:81%;background:#378ADD"></div></div>
+          </div>
+        </div>
+        <button class="btn btn-outline" style="width:100%;margin-top:8px;font-size:10px" onclick="sendPrompt('Bagaimana cara registrasi data botani lerak untuk EU REACH agar bisa ekspor lebih dari 1 ton ke Eropa?')"><i class="ti ti-external-link" style="font-size:11px" aria-hidden="true"></i>EU REACH registration guide ↗</button>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr"><i class="ti ti-leaf" aria-hidden="true"></i>Eco-simulator · impact prediction</div>
+        <div class="eco-grid">
+          <div>
+            <div style="position:relative;height:80px;display:flex;align-items:center;justify-content:center">
+              <canvas id="gaugeChart" role="img" aria-label="Gauge chart showing E-Factor score of 1.8, categorized as very green">E-Factor: 1.8 — Very Green category.</canvas>
+            </div>
+            <div class="efactor-label">E-Factor · 1.8<br><span style="color:var(--teal2);font-weight:500;font-size:9px">Very green</span></div>
+          </div>
+          <div>
+            <div style="font-size:10px;font-weight:500;color:var(--text2);margin-bottom:8px">Waste composition</div>
+            <div class="waste-item">
+              <div class="waste-top"><span class="waste-name">Water & ethanol residue</span><span class="waste-pct" style="color:var(--teal2)">75%</span></div>
+              <div class="waste-bar"><div class="waste-fill" style="width:75%;background:#1D9E75"></div></div>
+              <div style="font-size:9px;color:var(--text4);margin-top:2px">Safe · recyclable</div>
+            </div>
+            <div class="waste-item">
+              <div class="waste-top"><span class="waste-name">Organic biomass</span><span class="waste-pct" style="color:var(--blue2)">20%</span></div>
+              <div class="waste-bar"><div class="waste-fill" style="width:20%;background:#378ADD"></div></div>
+              <div style="font-size:9px;color:var(--text4);margin-top:2px">Compostable / organic fertiliser</div>
+            </div>
+            <div class="waste-item">
+              <div class="waste-top"><span class="waste-name">Phenolic traces</span><span class="waste-pct" style="color:var(--amber2)">5%</span></div>
+              <div class="waste-bar"><div class="waste-fill" style="width:5%;background:#EF9F27"></div></div>
+              <div style="font-size:9px;color:var(--text4);margin-top:2px">Simple neutralisation required</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:rgba(29,158,117,.08);border:0.5px solid rgba(29,158,117,.2);border-radius:7px;padding:8px 10px;margin-top:8px">
+          <div class="lit-label" style="margin-bottom:3px"><i class="ti ti-bulb" style="font-size:10px;vertical-align:-1px" aria-hidden="true"></i> AI Recommendation</div>
+          <div style="font-size:10px;color:var(--text2);line-height:1.6">Dilute waste 1:5 with clean water before disposal to domestic wastewater. No heavy chemical treatment required.</div>
+        </div>
+        <button class="btn btn-teal" style="width:100%;margin-top:8px;font-size:10px" onclick="sendPrompt('Tolong download laporan prediksi AI lengkap dalam format PDF untuk sampel NCA-2026-089 Ekstrak Lerak')"><i class="ti ti-download" style="font-size:11px" aria-hidden="true"></i>Download AI report (PDF) ↗</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="text-align:center;font-size:10px;color:var(--text4);padding:8px;border-top:0.5px solid var(--border)">
+    © 2026 SEDYAGRI AI · Integrated AI for SME Circularity & Global Natural Ingredients Intelligence
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function swTab(name){
+  ['bond','phys','func'].forEach(t=>{
+    document.getElementById('p-'+t).style.display=t===name?'grid':'none';
+    const el=document.getElementById('t-'+t);
+    el.classList.toggle('on',t===name);
+  });
+}
+
+new Chart(document.getElementById('donutChart'),{
+  type:'doughnut',
+  data:{
+    labels:['Lerak extract','Plant glycerin','Demineralised water'],
+    datasets:[{data:[35,5,60],backgroundColor:['#1D9E75','#EF9F27','#378ADD'],borderWidth:0,hoverOffset:3}]
+  },
+  options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.label+': '+c.raw+'%'}}}}
+});
+
+const gCtx=document.getElementById('gaugeChart');
+const gW=gCtx.parentElement.clientWidth||80;
+gCtx.style.width=gW+'px';
+
+new Chart(gCtx,{
+  type:'doughnut',
+  data:{
+    labels:['Score','Remaining'],
+    datasets:[{
+      data:[1.8,8.2],
+      backgroundColor:['#1D9E75','rgba(255,255,255,0.06)'],
+      borderWidth:0,
+      circumference:180,rotation:270
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    cutout:'75%',
+    plugins:{legend:{display:false},tooltip:{enabled:false}},
+    layout:{padding:4}
+  },
+  plugins:[{
+    id:'gaugeLabel',
+    afterDraw(chart){
+      const{ctx,chartArea:{top,left,width,height}}=chart;
+      ctx.save();
+      ctx.fillStyle='#5DCAA5';
+      ctx.font='bold 18px system-ui';
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.fillText('1.8',left+width/2,top+height*0.72);
+      ctx.restore();
+    }
+  }]
+});
+</script>
